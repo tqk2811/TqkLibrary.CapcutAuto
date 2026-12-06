@@ -45,13 +45,23 @@ namespace TqkLibrary.CapcutAuto
                     break;
                 foreach (var process in processes)
                 {
-                    if (timeout.IsCancellationRequested)
+                    using (process)
                     {
-                        process.Kill();
-                    }
-                    else
-                    {
-                        process.CloseMainWindow();
+                        try
+                        {
+                            if (timeout.IsCancellationRequested)
+                            {
+                                process.Kill();
+                            }
+                            else
+                            {
+                                process.CloseMainWindow();
+                            }
+                        }
+                        catch (InvalidOperationException)
+                        {
+                            //process exited between enumeration and Kill/CloseMainWindow
+                        }
                     }
                 }
                 await Task.Delay(500, cancellationToken);
