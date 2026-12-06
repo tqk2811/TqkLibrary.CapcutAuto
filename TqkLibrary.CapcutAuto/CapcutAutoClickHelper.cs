@@ -168,7 +168,7 @@ namespace TqkLibrary.CapcutAuto
                     {
                         if (timeout.IsCancellationRequested)
                             throw new CapcutAutoTimeoutException($"Init capture window failed");
-                        await Task.Delay(500);
+                        await Task.Delay(500, cancellationToken);
                     }
                 }
 
@@ -251,7 +251,7 @@ namespace TqkLibrary.CapcutAuto
                     {
                         if (timeout.IsCancellationRequested)
                             throw new CapcutAutoTimeoutException($"Init capture window failed");
-                        await Task.Delay(500);
+                        await Task.Delay(500, cancellationToken);
                     }
                 }
 
@@ -422,7 +422,7 @@ namespace TqkLibrary.CapcutAuto
                 {
                     if (timeout.IsCancellationRequested)
                         throw new CapcutAutoTimeoutException($"Init capture window failed");
-                    await Task.Delay(500);
+                    await Task.Delay(500, cancellationToken);
                 }
             }
 
