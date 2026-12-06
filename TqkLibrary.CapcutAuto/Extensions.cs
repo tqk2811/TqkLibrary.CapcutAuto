@@ -120,10 +120,11 @@ namespace TqkLibrary.CapcutAuto
             CvInvoke.FindContours(maskBlur, contours, hierarchy, RetrType.External, ChainApproxMethod.ChainApproxSimple);
             for (int i = 0; i < contours.Size; i++)
             {
-                double area = CvInvoke.ContourArea(contours[i]);
+                using VectorOfPoint contour = contours[i];
+                double area = CvInvoke.ContourArea(contour);
                 if (area > areaSize)
                 {
-                    Rectangle rectangle = CvInvoke.BoundingRectangle(contours[i]);
+                    Rectangle rectangle = CvInvoke.BoundingRectangle(contour);
 
                     Pix img;
                     if (isOcrGray)
@@ -146,9 +147,9 @@ namespace TqkLibrary.CapcutAuto
                         using Bitmap preTess = bgraCropButtonScale.ToBitmap();
                         img = PixConverter.ToPix(preTess);
                     }
-                    using var page = tessEngine.Process(img, PageSegMode.SingleLine);
                     try
                     {
+                        using var page = tessEngine.Process(img, PageSegMode.SingleLine);
                         string text = page.GetText();
                         text = text.Trim().Replace(" ", string.Empty);
                         if (textToFinds.Any(x => x.Equals(text, StringComparison.OrdinalIgnoreCase)))
