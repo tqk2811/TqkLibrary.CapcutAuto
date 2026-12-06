@@ -39,7 +39,7 @@ namespace TqkLibrary.CapcutAuto
             foreach (var range in minMaxs)
             {
                 using Image<Gray, byte> tempMask = imageHsv.InRange(range.Item1, range.Item2);
-                combinedMask = combinedMask.Or(tempMask);
+                combinedMask._Or(tempMask);//in-place: Or() returns a new image and leaked the previous one
             }
             return combinedMask;
         }
